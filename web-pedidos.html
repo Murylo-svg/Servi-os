@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiskBurguer – Pedidos</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root { color-scheme: dark; }
+  body { background: #0f1117; color: #e2e8f0; font-family: 'Segoe UI', system-ui, sans-serif; margin:0; }
+  .card  { background: #1a1d2e; border: 1px solid #2d3348; border-radius: 12px; }
+  .card2 { background: #12141f; border: 1px solid #252840; border-radius: 10px; }
+  .btn-primary { background: #f97316; color: #fff; border-radius: 8px; padding: 8px 18px; font-weight: 600; border: none; }
+  .btn-danger  { background: #dc2626; color: #fff; border-radius: 8px; padding: 6px 14px; font-weight: 600; border: none; }
+  .btn-success { background: #16a34a; color: #fff; border-radius: 8px; padding: 6px 14px; font-weight: 600; border: none; }
+  .btn-ghost   { background: #2d3348; color: #e2e8f0; border-radius: 8px; padding: 6px 14px; border: none; }
+  .btn-sm { padding: 4px 10px; font-size: .8rem; }
+  input, select, textarea { background: #0f1117; border: 1px solid #2d3348; border-radius: 8px; color: #e2e8f0; padding: 8px 12px; width: 100%; box-sizing: border-box; }
+  .tab-btn { padding: 10px 18px; border-radius: 8px; font-weight: 600; color: #94a3b8; border: none; background: transparent; }
+  .tab-btn.active { background: #f97316; color: #fff; }
+  .mesa-livre    { border-color: #16a34a !important; }
+  .mesa-ocupada  { border-color: #f97316 !important; }
+  .badge { display: inline-block; border-radius: 9999px; padding: 2px 10px; font-size: .75rem; font-weight: 700; }
+  .badge-green  { background: #14532d; color: #86efac; }
+  .badge-orange { background: #7c2d12; color: #fdba74; }
+  .badge-blue   { background: #1e3a5f; color: #93c5fd; }
+  .badge-red    { background: #450a0a; color: #fca5a5; }
+  .badge-purple { background: #3b0764; color: #d8b4fe; }
+  .prod-btn { border: 1px solid #252840; border-radius: 8px; padding: 8px; text-align: left; background: #12141f; width: 100%; }
+</style>
+
+</head>
+<body>
+<nav class="flex items-center justify-between px-6 py-3 border-b border-[#2d3348] sticky top-0 bg-[#0f1117] z-30">
+  <div class="flex items-center gap-3"><span class="text-2xl">🍔</span><span class="text-xl font-bold text-orange-400">DiskBurguer</span></div>
+  <div class="flex gap-1 text-sm flex-wrap justify-center">
+    <button class="tab-btn">🪑 Mesas</button>
+    <button class="tab-btn">🧾 Balcão</button>
+    <button class="tab-btn">🛵 Delivery</button>
+    <button class="tab-btn active">📋 Pedidos</button>
+    <button class="tab-btn">🍟 Cardápio</button>
+    <button class="tab-btn">👤 Equipe</button>
+    <button class="tab-btn">💰 Caixa</button>
+    
+  </div>
+  <div class="text-slate-400 text-sm font-mono">18:42:07</div>
+</nav>
+<main class="p-6">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold">Todos os Pedidos</h2>
+    <div class="flex gap-2">
+      <select class="w-40"><option>Status: Todos</option></select>
+      <select class="w-40"><option>Tipo: Todos</option></select>
+    </div>
+  </div>
+  <table class="w-full card overflow-hidden text-sm">
+    <thead class="text-slate-400 text-left border-b border-[#2d3348]">
+      <tr><th class="py-3 px-4">Pedido</th><th class="py-3 px-4">Tipo</th><th class="py-3 px-4">Cliente</th><th class="py-3 px-4">Total</th><th class="py-3 px-4">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr class="border-b border-[#2d3348]">
+        <td class="py-3 px-4">#118</td>
+        <td class="py-3 px-4">Mesa 04</td>
+        <td class="py-3 px-4">-</td>
+        <td class="py-3 px-4">R$ 122,00</td>
+        <td class="py-3 px-4"><span class="badge badge-blue">Em preparo</span></td>
+      </tr>
+      <tr class="border-b border-[#2d3348]">
+        <td class="py-3 px-4">#117</td>
+        <td class="py-3 px-4">Delivery</td>
+        <td class="py-3 px-4">João Pedro</td>
+        <td class="py-3 px-4">R$ 58,00</td>
+        <td class="py-3 px-4"><span class="badge badge-orange">Saiu p/ entrega</span></td>
+      </tr>
+      <tr class="border-b border-[#2d3348]">
+        <td class="py-3 px-4">#116</td>
+        <td class="py-3 px-4">Balcão</td>
+        <td class="py-3 px-4">-</td>
+        <td class="py-3 px-4">R$ 18,50</td>
+        <td class="py-3 px-4"><span class="badge badge-purple">Entregue</span></td>
+      </tr>
+      <tr class="border-b border-[#2d3348]">
+        <td class="py-3 px-4">#115</td>
+        <td class="py-3 px-4">Mesa 07</td>
+        <td class="py-3 px-4">-</td>
+        <td class="py-3 px-4">R$ 240,00</td>
+        <td class="py-3 px-4"><span class="badge badge-green">Finalizado</span></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
